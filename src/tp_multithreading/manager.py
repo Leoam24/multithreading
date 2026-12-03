@@ -38,4 +38,3 @@ if __name__ == "__main__":
     server = manager.get_server()
     print("Serveur demarre sur", ADDRESS)
     server.serve_forever()
-    
