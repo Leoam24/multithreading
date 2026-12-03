@@ -1,4 +1,8 @@
 name: Example
+on:
+  push:
+    branches:
+    - '*'
 
 jobs:
   uv-example:
