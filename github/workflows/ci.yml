@@ -1,5 +1,9 @@
 name: Example
-on: [push]
+on:
+  push:
+    branches:
+    - '*'
+
 jobs:
   uv-example:
     name: python
