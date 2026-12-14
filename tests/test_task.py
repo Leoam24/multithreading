@@ -19,6 +19,12 @@ class TestTask(unittest.TestCase):
         np.testing.assert_allclose(t.a @ t.x, t.b)
         self.assertGreater(t.time, 0)
 
+    def test_json(self):
+        a = Task()
+        txt = a.to_json()
+        b = Task.from_json(txt)
+        self.assertEqual(a, b)
+
 
 if __name__ == "__main__":
     unittest.main()
