@@ -1,7 +1,8 @@
 import unittest
 
 import numpy as np
-from task import Task
+
+from tp_multithreading.task import Task
 
 
 class TestTask(unittest.TestCase):
