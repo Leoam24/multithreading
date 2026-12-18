@@ -68,16 +68,32 @@ public:
 };
 
 int main() {
-  Task t(50, 1);
-  t.work();
-  double err = (t.a * t.x - t.b).norm();
+  const std::string url = "http://localhost:8000";
 
-  std::string dumped = t.to_json().dump();
-  Task t2(json::parse(dumped));
-  double diff = (t2.x - t.x).norm();
+  while (true) {
+    cpr::Response r = cpr::Get(cpr::Url{url});
+    if (r.status_code != 200) {
+      std::cerr << "Erreur GET (" << r.status_code << "): " << r.error.message
+                << std::endl;
+      break;
+    }
 
-  std::cout << "Task " << t2.identifier << " (size=" << t2.size << ") "
-            << "resolue en " << t2.time << "s | erreur Ax-b=" << err
-            << " | diff JSON=" << diff << std::endl;
+    Task task(json::parse(r.text));
+    std::cout << "Minion C++: Execution de la tache " << task.identifier
+              << " (size=" << task.size << ")" << std::endl;
+    task.work();
+
+    cpr::Response post_r =
+        cpr::Post(cpr::Url{url}, cpr::Body{task.to_json().dump()},
+                  cpr::Header{{"Content-Type", "application/json"}});
+    if (post_r.status_code != 200) {
+      std::cerr << "Erreur POST (" << post_r.status_code
+                << "): " << post_r.error.message << std::endl;
+      break;
+    }
+    std::cout << "Minion C++: Tache " << task.identifier << " terminee en "
+              << task.time << "s" << std::endl;
+  }
+
   return 0;
 }
